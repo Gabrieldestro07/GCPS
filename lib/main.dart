@@ -30,11 +30,20 @@ class Palavra {
   final String ingles;
   final String japones;
 
-  const Palavra({
-    required this.portugues,
-    required this.ingles,
-    required this.japones,
-  });
+  Palavra({
+    required String portugues,
+    required String ingles,
+    required String japones,
+  })  : portugues = _validarCampo(portugues, 'portugues'),
+        ingles = _validarCampo(ingles, 'ingles'),
+        japones = _validarCampo(japones, 'japones');
+
+  static String _validarCampo(String valor, String campo) {
+    if (valor.trim().isEmpty) {
+      throw ArgumentError.value(valor, campo, 'A palavra deve ser preenchida.');
+    }
+    return valor;
+  }
 }
 
 class TradutorPage extends StatefulWidget {
@@ -45,7 +54,7 @@ class TradutorPage extends StatefulWidget {
 }
 
 class _TradutorPageState extends State<TradutorPage> {
-  final List<Palavra> palavras = const [
+  final List<Palavra> palavras = [
     Palavra(
       portugues: 'Apostar',
       ingles: 'Bet',
